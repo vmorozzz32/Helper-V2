@@ -6,3 +6,5 @@ ABI Merchant Helper.lnk
 diag/
 diag.on
 userdata.json
+winapp/
+*.zip
