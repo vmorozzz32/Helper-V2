@@ -246,9 +246,9 @@ const I18n = (() => {
     }
   } catch {}
   const KEY = 'abi-mh-lang-v1';
-  let lang = 'en';
-  try { lang = JSON.parse(localStorage.getItem(KEY)) || 'en'; } catch {}
-  if (!DICT[lang]) lang = 'en';
+  let lang = 'ru';
+  try { lang = JSON.parse(localStorage.getItem(KEY)) || 'ru'; } catch {}
+  if (!DICT[lang]) lang = 'ru';
 
   function t(key, vars) {
     let s = DICT[lang][key] ?? DICT.uk[key] ?? key;

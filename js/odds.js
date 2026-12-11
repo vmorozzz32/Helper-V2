@@ -43,18 +43,18 @@ function normSize(size) {
 function itemsFor(sound, size, label) {
   let items = sound.items.filter(it => it.q !== 'blue' || includeBlue);
   const pl = label && poolLabel(label);
+  // Known merchant label (Mystery Cargo / Tools / Rare Collectibles…): keep only items
+  // that appear in that label's pools. Empty is better than mixing in other categories.
   if (pl && items.some(it => it.wl)) {
-    const inLabel = items.filter(it => it.wl && it.wl[pl] > 0);
-    if (inLabel.length) items = inLabel;
+    items = items.filter(it => it.wl && it.wl[pl] > 0);
   } else if (label && label.category) {
-    // no label data (an old library): the former rule
-    items = items.filter(it => it.q !== 'red');
-    const same = items.filter(it => it.category === label.category);
-    if (same.length) items = same;
+    // no label weights in the library: category cargo never holds reds from other pools
+    items = items.filter(it => it.q !== 'red' && it.category === label.category);
   }
+  // Cargo size on the merchant grid = item size. If nothing fits, show nothing —
+  // do not fall back to every item that shares the sound (wrong sizes confuse the player).
   if (!size) return items;
-  const fit = items.filter(it => normSize(it.size) === normSize(size));
-  return fit.length ? fit : items; // the size matched nothing: show all
+  return items.filter(it => normSize(it.size) === normSize(size));
 }
 
 // Probability of each item; if none of them occurs on the map, all are equal.
